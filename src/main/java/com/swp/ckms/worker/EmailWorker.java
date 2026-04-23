@@ -31,7 +31,6 @@ public class EmailWorker {
     private String fromEmail;
 
     @Scheduled(fixedDelayString = "${app.notification.worker-delay:10000}")
-    @Transactional
     public void processPendingNotifications() {
         LocalDateTime now = LocalDateTime.now();
         List<NotificationJob> jobs = repository.findJobsToProcess(now, PageRequest.of(0, 50));

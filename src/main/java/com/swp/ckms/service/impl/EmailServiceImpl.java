@@ -26,6 +26,7 @@ public class EmailServiceImpl implements EmailService {
     private String fromEmail;
 
     @Override
+    @Async
     public void sendVerificationEmail(String to, String fullName, String username, String verificationLink) {
         try {
             log.info("Sending verification email to {}", to);

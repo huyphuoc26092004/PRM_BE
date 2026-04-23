@@ -8,6 +8,7 @@ import com.swp.ckms.entity.FranchiseStore;
 import com.swp.ckms.entity.User;
 import com.swp.ckms.enums.UserStatus;
 import com.swp.ckms.event.UserCreatedEvent;
+import com.swp.ckms.event.ForgotPasswordEvent;
 import com.swp.ckms.entity.Role;
 import com.swp.ckms.repository.CentralKitchenRepository;
 import com.swp.ckms.repository.FranchiseStoreRepository;
@@ -188,11 +189,12 @@ public class UserServiceImpl implements UserService {
         user.setVerificationTokenHash(tokenHash);
         user.setVerificationTokenExpiresAt(LocalDateTime.now().plusMinutes(15)); // Short expiry for reset
 
+        user.setUpdatedAt(LocalDateTime.now());
         userRepository.save(user);
 
         String resetLink = resetPasswordUrl + "?token=" + rawToken; 
         
-        emailService.sendResetPasswordEmail(user.getEmail(), user.getFullName(), resetLink);
+        eventPublisher.publishEvent(new ForgotPasswordEvent(this, user, resetLink));
     }
 
     @Override
