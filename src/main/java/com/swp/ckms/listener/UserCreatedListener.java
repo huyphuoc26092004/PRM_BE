@@ -9,6 +9,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionPhase;
 import org.springframework.transaction.event.TransactionalEventListener;
 
+import org.springframework.scheduling.annotation.Async;
+
 @Component
 @RequiredArgsConstructor
 @Slf4j
@@ -19,6 +21,7 @@ public class UserCreatedListener {
     @Value("${app.frontend.verify-url:http://localhost:5173/verify-email}")
     private String verifyUrl;
 
+    @Async
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
     public void handleUserCreatedEvent(UserCreatedEvent event) {
         log.info("Handling UserCreatedEvent for user: {}", event.getUser().getUsername());

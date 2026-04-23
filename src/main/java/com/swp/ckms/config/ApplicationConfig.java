@@ -11,7 +11,10 @@ import org.springframework.security.config.annotation.authentication.configurati
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import org.springframework.scheduling.annotation.EnableAsync;
+
 @Configuration
+@EnableAsync
 @RequiredArgsConstructor
 public class ApplicationConfig {
 
