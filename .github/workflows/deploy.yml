@@ -24,12 +24,14 @@ jobs:
             # Nếu chưa có thư mục code ẩn .git, thực hiện clone về
             if [ ! -d ".git" ]; then
               echo "Cloning repository for the first time..."
-              # Clone vào thư mục tạm
-              git clone https://github.com/299410/Group1_Topic7_BE.git temp_repo
-              # Di chuyển toàn bộ file (bao gồm file ẩn) ra ngoài
+              # Clone vào thư mục tạm bằng TOKEN để vượt qua repo Private
+              git clone https://${{ secrets.GITHUB_TOKEN }}@github.com/299410/Group1_Topic7_BE.git temp_repo
               shopt -s dotglob
               mv temp_repo/* ./
               rm -rf temp_repo
+            else
+              # Nếu đã có, cập nhật URL có chứa TOKEN phòng trường hợp bị hỏi pass
+              git remote set-url origin https://${{ secrets.GITHUB_TOKEN }}@github.com/299410/Group1_Topic7_BE.git
             fi
             
             # Kéo code mới nhất từ nhánh prod
