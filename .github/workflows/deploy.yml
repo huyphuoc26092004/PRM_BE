@@ -8,7 +8,7 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Deploy to DigitalOcean VPS
         uses: appleboy/ssh-action@master
@@ -20,30 +20,23 @@ jobs:
           script: |
             mkdir -p /opt/ckms-backend
             cd /opt/ckms-backend
-            
-            # Nếu chưa có thư mục code ẩn .git, thực hiện clone về
+
+            # Cài đặt code vào thư mục
             if [ ! -d ".git" ]; then
-              echo "Cloning repository for the first time..."
-              # Clone vào thư mục tạm bằng TOKEN để vượt qua repo Private
+              echo "Cloning repository..."
               git clone https://${{ secrets.GITHUB_TOKEN }}@github.com/299410/Group1_Topic7_BE.git temp_repo
-              shopt -s dotglob
-              mv temp_repo/* ./
+              # Copy toàn bộ file (bao gồm file ẩn như .git) ra ngoài
+              cp -r temp_repo/. ./
               rm -rf temp_repo
+              git checkout prod
             else
-              # Nếu đã có, cập nhật URL có chứa TOKEN phòng trường hợp bị hỏi pass
+              echo "Updating repository..."
               git remote set-url origin https://${{ secrets.GITHUB_TOKEN }}@github.com/299410/Group1_Topic7_BE.git
+              git fetch origin
+              git reset --hard origin/prod
             fi
-            
-            # Kéo code mới nhất từ nhánh prod
-            echo "Pulling latest code from prod branch..."
-            git fetch origin
-            git checkout prod
-            git reset --hard origin/prod
-            git pull origin prod
-            
-            # Xây dựng và khởi động lại Docker Container trực tiếp trên VPS
+
             echo "Building and starting Docker containers..."
             docker compose -f docker-compose.prod.yml up -d --build
-            
-            # Dọn dẹp
+
             docker image prune -f
