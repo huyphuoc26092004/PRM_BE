@@ -70,6 +70,7 @@ jobs:
           host: 168.144.111.193
           username: root
           key: ${{ secrets.VPS_SSH_PRIVATE_KEY }}
+          script_stop: true
           script: |
             # Đảm bảo thư mục tồn tại
             mkdir -p /opt/ckms-backend
@@ -85,10 +86,10 @@ jobs:
             docker pull ghcr.io/$IMAGE_NAME:latest
             
             # Dừng và xóa container cũ
-            docker-compose -f docker-compose.prod.yml down || true
+            docker compose -f docker-compose.prod.yml down || true
             
             # Khởi động lại với image mới
-            docker-compose -f docker-compose.prod.yml up -d
+            docker compose -f docker-compose.prod.yml up -d
             
             # Dọn dẹp các image cũ không dùng đến để tránh đầy ổ cứng
             docker image prune -f
