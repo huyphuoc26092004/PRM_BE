@@ -2,8 +2,7 @@ version: "3.8"
 
 services:
   ckms-backend:
-    build: .
-    image: central-kitchen-management:1.0
+    image: ghcr.io/299410/group1_topic7_be:latest
     container_name: ckms-backend-prod
     ports:
       - "8080:8080"
