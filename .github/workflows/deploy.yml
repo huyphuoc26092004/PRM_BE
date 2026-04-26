@@ -24,14 +24,14 @@ jobs:
             # Cài đặt code vào thư mục
             if [ ! -d ".git" ]; then
               echo "Cloning repository..."
-              git clone https://${{ secrets.GITHUB_TOKEN }}@github.com/299410/Group1_Topic7_BE.git temp_repo
+              git clone https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/299410/Group1_Topic7_BE.git temp_repo
               # Copy toàn bộ file (bao gồm file ẩn như .git) ra ngoài
               cp -r temp_repo/. ./
               rm -rf temp_repo
               git checkout prod
             else
               echo "Updating repository..."
-              git remote set-url origin https://${{ secrets.GITHUB_TOKEN }}@github.com/299410/Group1_Topic7_BE.git
+              git remote set-url origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/299410/Group1_Topic7_BE.git
               git fetch origin
               git reset --hard origin/prod
             fi
